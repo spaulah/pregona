@@ -1,0 +1,8 @@
+---
+source: crates/adapters/tests/adapters.rs
+expression: "bodies[0]"
+---
+{
+  "status": "Harbour board approves new ferry schedule https://tidewaterledger.example/news/ferry #LocalNews",
+  "visibility": "unlisted"
+}

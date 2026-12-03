@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Tidewater Ledger</title>
+    <link>https://tidewaterledger.example/</link>
+    <description>Local news</description>
+    <item>
+      <title>Harbour board approves new ferry schedule</title>
+      <link>https://tidewaterledger.example/news/ferry-schedule</link>
+      <guid isPermaLink="false">ledger-1003</guid>
+      <description><![CDATA[<p>The board voted <b>5-2</b> on Tuesday &amp; the new times start in March.</p>]]></description>
+      <dc:creator>Ana Reyes</dc:creator>
+      <category>Local News</category>
+      <category>transport</category>
+      <pubDate>Tue, 01 Dec 2026 09:30:00 GMT</pubDate>
+      <media:thumbnail url="https://tidewaterledger.example/img/ferry.jpg"/>
+    </item>
+    <item>
+      <title>Sponsored: Visit the boardwalk market</title>
+      <link>https://tidewaterledger.example/sponsored/market</link>
+      <guid isPermaLink="true">https://tidewaterledger.example/sponsored/market</guid>
+      <description>Fresh produce every Saturday.</description>
+      <category>sponsored</category>
+      <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Café on Main Street wins regional award ☕</title>
+      <link>https://tidewaterledger.example/news/cafe-award</link>
+      <description>Owners say the secret is the bread.</description>
+      <category>Business</category>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

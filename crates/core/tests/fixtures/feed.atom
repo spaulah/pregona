@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Tidewater Ledger</title>
+  <id>urn:uuid:60a76c80-d399-11d9-b93C-0003939e0af6</id>
+  <updated>2026-12-01T09:30:00Z</updated>
+  <link href="https://tidewaterledger.example/"/>
+  <entry>
+    <title type="html">Council &lt;em&gt;delays&lt;/em&gt; budget vote</title>
+    <link rel="alternate" href="https://tidewaterledger.example/news/budget-vote"/>
+    <link rel="enclosure" href="https://tidewaterledger.example/audio/budget.mp3"/>
+    <id>tag:tidewaterledger.example,2026:budget-vote</id>
+    <updated>2026-12-01T09:30:00Z</updated>
+    <published>2026-12-01T08:00:00Z</published>
+    <summary>The vote moves to next week after a long public comment period.</summary>
+    <author><name>Ben Ortiz</name></author>
+    <category term="politics" label="Politics"/>
+  </entry>
+  <entry>
+    <title>Tide tables for December</title>
+    <link href="https://tidewaterledger.example/tides/december"/>
+    <id>tag:tidewaterledger.example,2026:tides-dec</id>
+    <updated>2026-11-30T06:00:00Z</updated>
+    <content type="html">&lt;p&gt;High tide &lt;strong&gt;times&lt;/strong&gt; for the month.&lt;/p&gt;</content>
+  </entry>
+</feed>

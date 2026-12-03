@@ -1,0 +1,22 @@
+---
+source: crates/core/src/feed.rs
+expression: items
+---
+- guid: ledger-2001
+  link: "https://tidewaterledger.example/news/library-hours"
+  title: Library extends weekend hours
+  summary: Open until 8 pm on Saturdays from January.
+  author: Mia Chen
+  categories:
+    - Community
+    - libraries
+  published: "2026-12-01T10:00:00Z"
+  image_url: ~
+- guid: ledger-2000
+  link: "https://tidewaterledger.example/news/storm-prep"
+  title: Storm prep checklist
+  summary: Water Batteries
+  author: ~
+  categories: []
+  published: "2026-11-30T18:00:00Z"
+  image_url: ~

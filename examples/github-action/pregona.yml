@@ -1,0 +1,72 @@
+# Run Pregona on a schedule with GitHub Actions; no server needed.
+#
+# 1. Copy this file to .github/workflows/pregona.yml in a repository that
+#    has your pipes in ./pipes.
+# 2. Add the secrets your pipes reference (Settings → Secrets and variables →
+#    Actions), for example BSKY_APP_PASSWORD and MASTODON_TOKEN.
+# 3. Run `pregona check --no-auth` locally first.
+#
+# State (.pregona/state.db) is kept between runs with actions/cache. If the
+# cache is ever evicted, the next run treats every pipe as new: it marks the
+# feed's current items as seen and posts nothing, so nothing is posted twice.
+
+name: pregona
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may delay scheduled runs)
+  workflow_dispatch:
+
+# Never run two at once; Pregona's leases make overlap safe, but it wastes a run.
+concurrency:
+  group: pregona
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PREGONA_VERSION: "0.1.0"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: .pregona/state.db
+          key: pregona-state-${{ github.run_id }}
+          restore-keys: pregona-state-
+
+      - name: Install pregona
+        run: |
+          url="https://github.com/ghzelle/pregona/releases/download/v${PREGONA_VERSION}/pregona-v${PREGONA_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL "$url" | tar xz --strip-components=1 -C /usr/local/bin "pregona-v${PREGONA_VERSION}-x86_64-unknown-linux-musl/pregona"
+          pregona --version
+
+      - name: Run
+        run: pregona run --once
+        env:
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          X_KEY: ${{ secrets.X_KEY }}
+          X_SECRET: ${{ secrets.X_SECRET }}
+          X_TOKEN: ${{ secrets.X_TOKEN }}
+          X_TOKEN_SECRET: ${{ secrets.X_TOKEN_SECRET }}
+
+      # Save even when the run exits non-zero (2: a delivery failed, 3: a feed
+      # failed), so the posts that did go out are remembered.
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .pregona/state.db
+          key: pregona-state-${{ github.run_id }}

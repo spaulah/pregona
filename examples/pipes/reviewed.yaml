@@ -1,0 +1,15 @@
+# Review mode: nothing posts until someone approves it.
+#   pregona review list
+#   pregona review approve 42 --edit mastodon="A better first line\nhttps://…"
+#   pregona review skip 43
+name: opinion-desk
+source: { feed: https://tidewaterledger.example/opinion/feed.json, every: 30m }
+review: true
+targets:
+  - to: mastodon
+    instance: https://toot.example
+    auth: ledger-mastodon        # stored with `pregona auth add mastodon --name ledger-mastodon`
+  - to: discord
+    name: newsroom
+    webhook: ${DISCORD_NEWSROOM_WEBHOOK}
+    card: false

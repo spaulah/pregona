@@ -1,0 +1,25 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Tidewater Ledger",
+  "home_page_url": "https://tidewaterledger.example/",
+  "feed_url": "https://tidewaterledger.example/feed.json",
+  "items": [
+    {
+      "id": "ledger-2001",
+      "url": "https://tidewaterledger.example/news/library-hours",
+      "title": "Library extends weekend hours",
+      "summary": "Open until 8 pm on Saturdays from January.",
+      "image": "https://tidewaterledger.example/img/library.jpg",
+      "date_published": "2026-12-01T10:00:00Z",
+      "authors": [{ "name": "Mia Chen" }],
+      "tags": ["Community", "libraries"]
+    },
+    {
+      "id": "ledger-2000",
+      "url": "https://tidewaterledger.example/news/storm-prep",
+      "title": "Storm prep checklist",
+      "content_html": "<ul><li>Water</li><li>Batteries</li></ul>",
+      "date_published": "2026-11-30T18:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# The full example from the docs: one feed to all six platforms.
+name: ledger-news
+source: { feed: https://tidewaterledger.example/feed.xml, every: 5m }
+filters: { exclude_categories: [sponsored] }
+review: false
+targets:
+  - to: bluesky
+    handle: tidewaterledger.example
+    password: ${BSKY_APP_PASSWORD}
+    template: "{{ title }} {{ link }}"
+    card: true
+  - to: mastodon
+    instance: https://toot.example
+    token: ${MASTODON_TOKEN}
+    template: "{{ title }}\n\n{{ summary | truncate(200) }}\n{{ link }} {{ hashtags }}"
+  - to: telegram
+    bot_token: ${TG_BOT_TOKEN}
+    chat: "@tidewater_ledger"
+  - to: discord
+    webhook: ${DISCORD_WEBHOOK_URL}
+  - to: threads
+    user_id: ${THREADS_USER_ID}
+    access_token: ${THREADS_TOKEN}
+  - to: x
+    consumer_key: ${X_KEY}
+    consumer_secret: ${X_SECRET}
+    access_token: ${X_TOKEN}
+    access_secret: ${X_TOKEN_SECRET}
+    template: "{{ title | truncate(200) }} {{ link }}"
+    x_monthly_cap_usd: 25

@@ -1,0 +1,28 @@
+# Build output. Cargo.lock stays committed because this repo ships a binary.
+/target/
+**/*.rs.bk
+*.pdb
+
+# Test snapshots that insta has not accepted yet
+*.snap.new
+*.pending-snap
+
+# Local Pregona state and working config. Sample pipes live in examples/pipes.
+/.pregona/
+/pipes/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Secrets. Pipes read credentials from environment variables, which often live in these files.
+.env
+.env.*
+!.env.example
+
+# Claude Code: personal instructions, plan documents and settings
+/.claude/
+
+# OS files
+.DS_Store
+Thumbs.db

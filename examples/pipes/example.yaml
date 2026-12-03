@@ -1,0 +1,61 @@
+# A Pregona pipe: one feed, posted to one or more destinations.
+# One pipe per file. Validate with `pregona check`, then try
+# `pregona preview example` and `pregona run --once --dry-run`.
+#
+# Secrets come from environment variables: write ${NAME} and export NAME,
+# or store credentials with `pregona auth add <platform>` and use `auth: <name>`.
+
+name: example
+
+# Set to true when the targets below are filled in.
+enabled: false
+
+source:
+  feed: https://tidewaterledger.example/feed.xml   # RSS, Atom or JSON Feed
+  every: 10m                                         # how often to check (minimum 1m)
+
+# Optional: skip items by category (case-insensitive).
+filters:
+  exclude_categories: [sponsored]
+  # include_categories: [news]
+
+# true: new items wait for `pregona review approve <item>` before posting.
+review: false
+
+# On its first run a pipe marks everything already in the feed as seen and
+# posts nothing. `pregona backfill example --last 3` posts some of them.
+
+# Template variables: title, link, summary, author, categories, hashtags, published.
+# Filter: truncate(n). If a post is too long, the title is shortened; the link never is.
+targets:
+  - to: bluesky
+    handle: tidewaterledger.example
+    password: ${BSKY_APP_PASSWORD}       # an app password, not your main password
+    template: "{{ title }} {{ link }}"
+    card: true                           # link card with the page's Open Graph image
+
+  - to: mastodon
+    instance: https://toot.example
+    token: ${MASTODON_TOKEN}
+    template: "{{ title }}\n\n{{ summary | truncate(200) }}\n{{ link }} {{ hashtags }}"
+
+  # - to: telegram
+  #   bot_token: ${TG_BOT_TOKEN}
+  #   chat: "@tidewater_ledger"
+
+  # - to: discord
+  #   webhook: ${DISCORD_WEBHOOK_URL}
+
+  # - to: threads
+  #   user_id: ${THREADS_USER_ID}
+  #   access_token: ${THREADS_TOKEN}
+
+  # X charges per post: $0.015, or $0.20 if the post contains a link.
+  # Posting stops (deliveries are skipped) when the monthly cap is reached.
+  # - to: x
+  #   consumer_key: ${X_KEY}
+  #   consumer_secret: ${X_SECRET}
+  #   access_token: ${X_TOKEN}
+  #   access_secret: ${X_TOKEN_SECRET}
+  #   template: "{{ title | truncate(200) }} {{ link }}"
+  #   x_monthly_cap_usd: 25

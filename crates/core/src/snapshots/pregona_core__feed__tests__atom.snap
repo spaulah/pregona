@@ -1,0 +1,21 @@
+---
+source: crates/core/src/feed.rs
+expression: items
+---
+- guid: "tag:tidewaterledger.example,2026:budget-vote"
+  link: "https://tidewaterledger.example/news/budget-vote"
+  title: Council delays budget vote
+  summary: The vote moves to next week after a long public comment period.
+  author: Ben Ortiz
+  categories:
+    - Politics
+  published: "2026-12-01T08:00:00Z"
+  image_url: ~
+- guid: "tag:tidewaterledger.example,2026:tides-dec"
+  link: "https://tidewaterledger.example/tides/december"
+  title: Tide tables for December
+  summary: High tide times for the month.
+  author: ~
+  categories: []
+  published: "2026-11-30T06:00:00Z"
+  image_url: ~

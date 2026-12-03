@@ -1,0 +1,42 @@
+---
+source: crates/adapters/src/bluesky.rs
+expression: f
+---
+[
+  {
+    "features": [
+      {
+        "$type": "app.bsky.richtext.facet#tag",
+        "tag": "Local"
+      }
+    ],
+    "index": {
+      "byteEnd": 21,
+      "byteStart": 15
+    }
+  },
+  {
+    "features": [
+      {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://example.com/a"
+      }
+    ],
+    "index": {
+      "byteEnd": 43,
+      "byteStart": 22
+    }
+  },
+  {
+    "features": [
+      {
+        "$type": "app.bsky.richtext.facet#tag",
+        "tag": "Ünïcode"
+      }
+    ],
+    "index": {
+      "byteEnd": 60,
+      "byteStart": 50
+    }
+  }
+]
