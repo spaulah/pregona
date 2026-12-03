@@ -108,14 +108,18 @@ impl AdapterFactory for Fake {
 // Helpers
 // ---------------------------------------------------------------------------
 
+/// Items are dated relative to now: the engine ignores items published more
+/// than `AGE_GUARD_SECS` before a pipe's first run, so fixed dates go stale.
 fn rss(items: &[(&str, &str)]) -> String {
+    let base = chrono::Utc::now() - chrono::Duration::hours(2);
     let mut s =
         String::from(r#"<?xml version="1.0"?><rss version="2.0"><channel><title>T</title>"#);
     for (i, (guid, title)) in items.iter().enumerate() {
+        let published = base + chrono::Duration::minutes(59 - i as i64);
         s.push_str(&format!(
             "<item><title>{title}</title><link>https://news.example/{guid}</link><guid>{guid}</guid>\
-             <pubDate>Wed, 02 Dec 2026 10:{:02}:00 GMT</pubDate></item>",
-            59 - i
+             <pubDate>{}</pubDate></item>",
+            published.to_rfc2822()
         ));
     }
     s.push_str("</channel></rss>");

@@ -58,14 +58,18 @@ impl Env {
     }
 }
 
+/// Items are dated relative to now: the engine ignores items published more
+/// than a day before a pipe's first run, so fixed dates go stale.
 fn rss(ids: &[usize]) -> String {
+    let base = chrono::Utc::now() - chrono::Duration::hours(2);
     let mut s =
         String::from(r#"<?xml version="1.0"?><rss version="2.0"><channel><title>T</title>"#);
     for i in ids {
+        let published = base + chrono::Duration::minutes((i % 60) as i64);
         s.push_str(&format!(
             "<item><title>Story {i}</title><link>https://news.example/{i}</link><guid>g{i}</guid>\
-             <pubDate>Wed, 02 Dec 2026 10:{:02}:00 GMT</pubDate></item>",
-            i % 60
+             <pubDate>{}</pubDate></item>",
+            published.to_rfc2822()
         ));
     }
     s + "</channel></rss>"
